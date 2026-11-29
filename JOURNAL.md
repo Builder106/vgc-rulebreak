@@ -723,3 +723,11 @@ Ruff checks function arguments and returns for Any. Line-level exceptions remain
 ## 2026-11-03: Adopt authentic Champions ladder usage dumps #milestone
 
 Replaced the synthetic usage fixtures for Study A with authentic Season M2 (June 2026) and Season M3 (July 2026) Doubles ladder snapshots sourced from the community Champions battle data API. Each snapshot records all ranked species and their ladder positions alongside provenance metadata. Updated the staple ban loader to support explicit banned lists and rank cutoffs while preserving the legality of the reference sand core.
+
+## 2026-11-29: Make the Matchup Desk evidence boundary visible #decision
+
+The Matchup Desk now draws the path from sourced teams through open-sheet
+previews to the limited claim the repository can support. It also marks the
+missing checkpoints, outcomes, and move-selection replays that prevent a
+transfer result. The page stays useful as a reference-pool check without
+pretending that unmeasured games happened.

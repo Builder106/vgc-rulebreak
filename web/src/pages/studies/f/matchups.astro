@@ -16,6 +16,19 @@ const hints = [
       <h1>Three sourced teams, 18 verified previews</h1>
       <p>The teams are legal under the pinned Regulation M-B format and reserved from training. Policy cross-play has not been measured on this pool.</p>
     </header>
+    <figure class="validation-map panel" aria-labelledby="validation-map-title">
+      <div class="validation-map__head">
+        <h2 id="validation-map-title">What this desk can verify</h2>
+        <p>It is a reference-pool check, not a transfer result.</p>
+      </div>
+      <ol class="validation-map__flow">
+        <li><strong>Sourced teams</strong><span>Dated Regulation M-B reports and team sheets.</span></li>
+        <li><strong>Open-sheet previews</strong><span>Three teams checked across three seeds.</span></li>
+        <li><strong>Completed claim</strong><span>The pool is legal, held out, and ready for a later test.</span></li>
+      </ol>
+      <aside class="validation-map__stop"><strong>Stops here</strong><span>No preserved checkpoints, outcome artifacts, or move-selection replays support a transfer claim.</span></aside>
+      <figcaption>Missing outcomes stay missing. This page does not fill them in with an estimate.</figcaption>
+    </figure>
     <section class="team-grid" aria-label="Sourced open team sheets">
       {teams.map(([id, team]) => (
         <article class="team panel">
@@ -56,6 +69,17 @@ const hints = [
   header { display: grid; gap: 12px; max-width: 880px; }
   h1 { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; }
   header p { color: var(--c-select); font-size: var(--t-lg); font-weight: 600; }
+  .validation-map { display: grid; gap: 16px; padding: 22px; }
+  .validation-map__head { display: grid; gap: 5px; }
+  .validation-map h2 { font-size: var(--t-lg); }
+  .validation-map__head p, .validation-map figcaption { color: var(--c-muted); font-size: var(--t-sm); }
+  .validation-map__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .validation-map__flow li { position: relative; display: grid; gap: 6px; min-height: 116px; padding: 16px; background: var(--c-panel-hi); }
+  .validation-map__flow li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -19px; z-index: 1; translate: 0 -50%; color: var(--c-select); font-size: var(--t-xl); }
+  .validation-map__flow strong, .validation-map__stop strong { font-size: var(--t-md); }
+  .validation-map__flow span, .validation-map__stop span { color: var(--c-muted); font-size: var(--t-sm); line-height: 1.4; }
+  .validation-map__stop { display: grid; grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 1.35fr); gap: 12px; padding: 14px 16px; border: 1px dashed var(--c-source); color: var(--c-source); }
+  .validation-map__stop span { color: var(--c-muted); }
   .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .team { display: grid; align-content: start; gap: 14px; padding: 22px; }
   .team h2, .validation h2 { font-size: var(--t-lg); }
@@ -71,5 +95,9 @@ const hints = [
   th, td { padding: 12px; border-top: 1px solid var(--c-line); text-align: left; }
   thead th { color: var(--c-muted); }
   .validation > p { color: var(--c-muted); max-width: 80ch; }
-  @media (max-width: 900px) { .team-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .team-grid, .validation-map__flow { grid-template-columns: 1fr; }
+    .validation-map__flow li:not(:last-child)::after { top: auto; right: auto; bottom: -21px; left: 50%; translate: -50% 0; rotate: 90deg; }
+    .validation-map__stop { grid-template-columns: 1fr; }
+  }
 </style>

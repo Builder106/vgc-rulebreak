@@ -74,7 +74,8 @@ def test_controlled_formats_preserve_unrelated_rules_and_no_activation_traces() 
         assert(!battle.log.some(l => l.includes('|error|')));
       }
       assert.deepEqual(snapshot(tera), snapshot(mega));
-      const trace = battle => battle.log.filter(l => !l.startsWith('|tier|'));
+      const trace = battle => battle.log.filter(
+        l => !l.startsWith('|tier|') && !l.startsWith('|t:|'));
       assert.deepEqual(trace(tera), trace(mega));
       // Native Mega data/execution stays identical to the full Champions reference.
       const native = new Battle({formatid: 'gen9championsdoublescustomgame'});

@@ -1,0 +1,64 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const hints = [
+  { key: 'Esc', label: 'Study P', href: '/studies/p/' },
+  { key: 'H', label: 'Habit Recovery', href: '/studies/p/recovery/' },
+];
+---
+<Base title="Blunder Replay" description="Repeated-rollout evidence for one recorded Study P decision, with the public evidence boundary shown explicitly." hints={hints}>
+  <article class="evidence">
+    <p class="screen-tab slant"><a href="/studies/">Regulations</a><span aria-hidden="true">/</span><a href="/studies/p/">Study P</a><span aria-hidden="true">/</span><span aria-current="page">Blunder Replay</span></p>
+    <header>
+      <h1>One defensive choice, tested 180 times</h1>
+      <p class="answer">Population Bomb into slot 2 outperformed Protect in the recorded branch experiment.</p>
+    </header>
+    <section class="decision-grid" aria-label="Decision evidence">
+      <article class="panel">
+        <h2>Recorded decision</h2>
+        <dl>
+          <div><dt>Game</dt><dd class="mono">g00007</dd></div>
+          <div><dt>Checkpoint</dt><dd class="mono">adapted-s11-g00</dd></div>
+          <div><dt>Turn</dt><dd class="mono">3</dd></div>
+          <div><dt>Active Pokémon</dt><dd>Maushold</dd></div>
+          <div><dt>Protect PP</dt><dd class="mono">8 / 8</dd></div>
+          <div><dt>Chosen action</dt><dd>Protect</dd></div>
+        </dl>
+      </article>
+      <article class="panel">
+        <h2>Repeated alternative</h2>
+        <dl>
+          <div><dt>Action</dt><dd>Population Bomb into slot 2</dd></div>
+          <div><dt>Outcome difference</dt><dd class="mono">+0.250 PPG</dd></div>
+          <div><dt>95% interval</dt><dd class="mono">+0.050 to +0.450</dd></div>
+          <div><dt>Rollouts</dt><dd class="mono">180 across 9 actions</dd></div>
+          <div><dt>Opponent policies</dt><dd>Heuristic and random baselines</dd></div>
+          <div><dt>Protect depletions</dt><dd class="mono">0</dd></div>
+        </dl>
+      </article>
+    </section>
+    <section class="boundary panel">
+      <h2>Evidence boundary</h2>
+      <p>The committed record preserves the decision, PP, alternatives, rollout count, and outcome interval. It does not preserve a public damage calculation or certified Speed range for this branch, so this page does not invent them. The ignored explanation artifact and replay remain necessary for a full board reconstruction.</p>
+      <p>This is evidence about one reconstructed state under two continuation policies. It is not proof that Protect is generally wrong or that the agent held an unrecorded belief.</p>
+    </section>
+    <a class="evidence-link" href="https://github.com/Builder106/vgc-rulebreak/blob/main/RESEARCH.md#evidence-for-a-blunder">Read the branching protocol</a>
+  </article>
+</Base>
+
+<style>
+  .evidence { display: grid; gap: 28px; max-width: 1120px; margin: 0 auto; }
+  .screen-tab { gap: 0.6em; } .screen-tab span[aria-hidden] { opacity: 0.5; }
+  header { display: grid; gap: 12px; max-width: 850px; }
+  h1 { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+  .answer { color: var(--c-select); font-size: var(--t-xl); font-weight: 600; }
+  .decision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .decision-grid article, .boundary { display: grid; gap: 16px; padding: 22px; }
+  h2 { font-size: var(--t-lg); }
+  dl { display: grid; gap: 10px; }
+  dl div { display: grid; grid-template-columns: minmax(130px, 0.7fr) minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px solid var(--c-line); }
+  dt { color: var(--c-muted); } dd { text-align: right; }
+  .boundary p { color: var(--c-muted); max-width: 80ch; }
+  .evidence-link { justify-self: start; min-height: 48px; padding: 12px 18px; background: var(--c-panel); font-weight: 600; }
+  @media (max-width: 767px) { .decision-grid { grid-template-columns: 1fr; } dl div { grid-template-columns: 1fr; } dd { text-align: left; } }
+</style>

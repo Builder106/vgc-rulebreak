@@ -111,8 +111,38 @@ test('the study and team sheet fit phone widths and the chart remains readable',
   }
 });
 
-test('the title and battle have no automated WCAG A or AA violations', async () => {
-  for (const route of ['/', '/battle/0519/']) {
+test('every completed study and evidence desk is linked and readable on a phone', async () => {
+  const routes = [
+    '/studies/a/',
+    '/studies/r/',
+    '/studies/s/',
+    '/studies/f/',
+    '/studies/t/',
+    '/studies/p/blunder/',
+    '/studies/p/recovery/',
+    '/studies/f/matchups/',
+  ];
+  const index = await open('/studies/');
+  try {
+    for (const route of routes.slice(0, 5)) {
+      assert.equal(await index.locator(`a[href="${route}"]`).count(), 1, `${route} is not linked from Regulations`);
+    }
+  } finally {
+    await index.close();
+  }
+  for (const route of routes) {
+    const page = await open(route, { width: 320, height: 844 });
+    try {
+      assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${route} needs one h1`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${route} overflows at 320px`);
+    } finally {
+      await page.close();
+    }
+  }
+});
+
+test('the title, battle, and new evidence pages have no automated WCAG A or AA violations', async () => {
+  for (const route of ['/', '/battle/0519/', '/studies/a/', '/studies/p/blunder/', '/studies/p/recovery/', '/studies/f/matchups/']) {
     const page = await open(route, { width: 390, height: 844 });
     try {
       await page.addScriptTag({ path: axePath });

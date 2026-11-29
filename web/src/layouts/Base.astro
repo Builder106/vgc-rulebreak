@@ -17,9 +17,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 const ogImage = Astro.site ? new URL('og.png', Astro.site).href : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 'VGC Rulebreak Protect PP study',
-  description: 'Evaluated doubles games from agents trained under 16 and 8 Protect PP, with replays and provenance.',
+  '@type': 'WebPage',
+  name: fullTitle,
+  description,
   url: canonical,
   isAccessibleForFree: true,
 };

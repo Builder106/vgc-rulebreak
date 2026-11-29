@@ -1,0 +1,61 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const hints = [
+  { key: 'Esc', label: 'Study P', href: '/studies/p/' },
+  { key: 'B', label: 'Blunder Replay', href: '/studies/p/blunder/' },
+];
+---
+<Base title="Habit Recovery" description="Opportunity-normalized Study P mistake and checkpoint evidence." hints={hints}>
+  <article class="recovery-page">
+    <p class="screen-tab slant"><a href="/studies/">Regulations</a><span aria-hidden="true">/</span><a href="/studies/p/">Study P</a><span aria-hidden="true">/</span><span aria-current="page">Habit Recovery</span></p>
+    <header>
+      <h1>The measured habit did not appear</h1>
+      <p>The Protect-only rerun found no consecutive-Protect candidates in the 16 eligible decisions, so there is no observed mistake-frequency curve to recover from.</p>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Held-out evidence</h2>
+      <div class="summary__grid">
+        <article class="panel"><h3>Candidate mistakes</h3><p class="big mono">0 / 16</p><p>Consecutive-Protect flags per eligible slot decision.</p></article>
+        <article class="panel"><h3>Protect choices</h3><p class="big mono">16 / 452</p><p>3.54% of legal opportunities in the 72-game rerun.</p></article>
+        <article class="panel"><h3>Protect depletion</h3><p class="big mono">0</p><p>No game reached the 8 PP limit.</p></article>
+      </div>
+    </section>
+    <section class="table-section panel" aria-labelledby="checkpoints-title">
+      <h2 id="checkpoints-title">Checkpoint comparison</h2>
+      <div class="table-wrap" role="region" aria-labelledby="checkpoints-title" tabindex="0">
+        <table>
+          <caption>Original and adapted policies on the target format</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Adapted</th><th scope="col">Difference</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Points per game</th><td>0.333</td><td>0.333</td><td>0.000</td></tr>
+            <tr><th scope="row">Protect use rate</th><td>0.0571</td><td>0.0571</td><td>0.0000</td></tr>
+            <tr><th scope="row">Decision agreement</th><td colspan="2">57 of 57 decisions</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are held-out games across the fixed rerun teams. The zero-width observed differences are not certainty about untested policies or teams.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .recovery-page { display: grid; gap: 28px; max-width: 1120px; margin: 0 auto; }
+  .screen-tab { gap: 0.6em; } .screen-tab span[aria-hidden] { opacity: 0.5; }
+  header { display: grid; gap: 12px; max-width: 850px; }
+  h1 { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; }
+  header p { color: var(--c-select); font-size: var(--t-lg); font-weight: 600; }
+  .summary { display: grid; gap: 14px; } h2 { font-size: var(--t-lg); }
+  .summary__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .summary article { display: grid; gap: 10px; padding: 22px; }
+  .summary h3 { font-size: var(--t-md); }
+  .summary article > p:last-child, .table-section > p { color: var(--c-muted); }
+  .big { color: var(--c-native); font-size: var(--t-xl); font-weight: 600; }
+  .table-section { display: grid; gap: 14px; padding: 22px; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; }
+  caption { padding-bottom: 10px; text-align: left; color: var(--c-muted); }
+  th, td { padding: 12px; border-top: 1px solid var(--c-line); text-align: left; }
+  thead th { color: var(--c-muted); }
+  @media (max-width: 767px) { .summary__grid { grid-template-columns: 1fr; } }
+</style>

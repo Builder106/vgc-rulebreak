@@ -1,6 +1,6 @@
 # Roadmap
 
-VGC Rulebreak adds studies over time. Each study has a letter, a plan, and a section here. Study P is in progress and Study A is the next study to add. Work that more than one study needs goes under the shared foundation.
+VGC Rulebreak adds studies over time. Each study has a letter, a plan, and a section here. Studies P, A, R, S, F, and T have bounded results. Work that more than one study needs goes under the shared foundation.
 
 ## Shared foundation
 
@@ -24,16 +24,16 @@ A random agent is useful for plumbing but is insufficient as the only strength b
 - [x] Keyboard and mobile replay navigation.
 - [x] Deploy the site from `main`.
 - [x] List every study on the Regulations screen, including planned ones.
-- [ ] TODO(frontend): Blunder Replay with PP, damage, Speed, and outcome evidence.
-- [ ] TODO(frontend): Habit Recovery charts with uncertainty and opportunity counts.
-- [ ] TODO(frontend): Matchup Desk with cross-play results, configuration, and provenance beside the team sheets.
-- [ ] TODO(frontend): Give each study a page when it has results.
+- [ ] Complete the Blunder Replay board once the ignored explanation and replay artifacts are restored. The public page now shows the preserved PP and repeated-outcome evidence without inventing missing damage or Speed values.
+- [ ] Complete the Habit Recovery curve once per-checkpoint artifacts are restored. The public page now shows the preserved opportunity count, rerun rate, and checkpoint comparison.
+- [ ] Measure OTS policy cross-play and publish its replays. The Matchup Desk now shows the sourced configurations, provenance, 18 validated previews, and missing-outcome boundary.
+- [x] Give each completed study a result page.
 
 See [the showcase brief](docs/showcase.md) for what each screen must show.
 
 ## Study P: Protect PP
 
-In progress. See [the research plan](RESEARCH.md#first-experiment-protect-pp) and [the audit](docs/protect-pp-audit.md).
+Completed with a reproducible null result. See [the research plan](RESEARCH.md#first-experiment-protect-pp) and [the audit](docs/protect-pp-audit.md).
 
 - [x] Define the study and its research controls.
 - [x] Build and fixture-check two formats that differ only in Protect PP; the earlier standard Gen 9 versus Champions comparison changed other mechanics.
@@ -51,7 +51,7 @@ Exit with a reproducible result and a replay whose explanation matches the aggre
 
 ## Study A: Anti-meta teams
 
-In progress. See [the plan](docs/anti-meta.md). Uses the pinned Champions regulation and Mega Evolution from the shared foundation.
+Completed within the frozen agent and usage-snapshot scope. See [the plan](docs/anti-meta.md). Uses the pinned Champions regulation and Mega Evolution from the shared foundation.
 
 - [x] Pin a dated Champions usage snapshot, record its terms, and fix the staple-ban threshold.
 - [x] Build the meta pool and split it into search and held-out sets by team family.

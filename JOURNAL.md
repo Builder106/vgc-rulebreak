@@ -1,5 +1,34 @@
 # Journal
 
+## 2026-11-29: Verify the study pages and remove a timestamp flake #milestone
+
+The completed-study pages, Blunder Replay evidence, Habit Recovery evidence, and Matchup Desk passed the full Python, package, dependency-audit, Astro, lint, build, browser, and accessibility gates on Linux ARM64. Desktop and 390-pixel visual review confirmed the new pages remain legible without horizontal overflow. The first full suite exposed a pre-existing Study T invariant that compared wall-clock simulator timestamps across otherwise identical traces. The test now excludes `|t:|` lines, matching the existing Rage Fist invariant; the focused test and the full 349-test suite then passed.
+
+## 2026-11-28: Publish every completed study and expose the evidence gaps #milestone #decision
+
+Add result pages for Studies A, R, S, F, and T. Each page uses the values already
+recorded in the repository and keeps the sample, uncertainty, and claim limits near
+the result. Update the Regulations screen so it no longer describes completed work
+as planned.
+
+Add public evidence pages for Study P's repeated-rollout decision, its measured
+candidate-habit rate, and Study F's sourced matchup pool. The preserved Study P
+record supports the game, checkpoint, turn, Protect PP, alternative action, rollout
+count, and outcome interval. Its ignored replay and explanation artifact are not
+available in either source mirror, so the page leaves damage and Speed evidence
+unfilled. The recovery page reports the preserved 0 of 16 candidate decisions,
+the 16 of 452 Protect-use count, and the 57-decision checkpoint comparison.
+
+The Matchup Desk lists the three attributed Regulation M-B teams and the completed
+18-preview validation. No OTS outcome report, replay set, or trained checkpoint is
+available in either source mirror. Keep cross-play and replay downloads labeled as
+unmeasured. A real policy-transfer result still requires the original checkpoints,
+an explicit OTS evaluation protocol, and fresh pinned-simulator runs. Do not infer
+outcomes from team legality or preview validation.
+
+This change adds no experiment results and does not copy ignored artifacts into Git.
+Verification is pending the Linux ARM64 repository gate and browser review.
+
 ## 2026-11-10: Publish Study T interpretation limits #milestone
 
 Publish the human-skill and metagame-optimality limits beside Study T's protocol
@@ -204,7 +233,7 @@ effects and track one unchanged opponent form/build. This deliberately scoped
 report is not an automatic arbitrary-replay certifier or a policy change. Full
 private fixture evidence remains audit-only. The protocol documents certification
 obligations, acceptance criteria and limitations. The committed synthetic public
-example narrows the EV prior from 63 values (46–108) to nine (72–80).
+example narrows the EV prior from 63 values (46 to 108) to nine (72 to 80).
 
 Added 39 synthetic cases for priors, tie-safe constraints, exhaustive support
 soundness, confounds, contradictory evidence, strict private-field rejection,

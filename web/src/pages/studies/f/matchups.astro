@@ -1,0 +1,75 @@
+---
+import Base from '@/layouts/Base.astro';
+import { otsReferences } from '@/lib/data';
+
+const manifest = otsReferences();
+const teams = Object.entries(manifest.teams);
+const hints = [
+  { key: 'Esc', label: 'Study F', href: '/studies/f/' },
+  { key: 'P', label: 'Protocol', href: 'https://github.com/Builder106/vgc-rulebreak/blob/main/docs/full-transfer.md#legal-sourced-ots-reference-matchups' },
+];
+---
+<Base title="Matchup Desk" description="Dated, sourced Regulation M-B reference teams and the boundary of the completed validation." hints={hints}>
+  <article class="desk">
+    <p class="screen-tab slant"><a href="/studies/">Regulations</a><span aria-hidden="true">/</span><a href="/studies/f/">Study F</a><span aria-hidden="true">/</span><span aria-current="page">Matchup Desk</span></p>
+    <header>
+      <h1>Three sourced teams, 18 verified previews</h1>
+      <p>The teams are legal under the pinned Regulation M-B format and reserved from training. Policy cross-play has not been measured on this pool.</p>
+    </header>
+    <section class="team-grid" aria-label="Sourced open team sheets">
+      {teams.map(([id, team]) => (
+        <article class="team panel">
+          <h2>{team.title}</h2>
+          <dl>
+            <div><dt>ID</dt><dd class="mono">{id}</dd></div>
+            <div><dt>Family</dt><dd>{team.family}</dd></div>
+            <div><dt>Author</dt><dd>{team.author}</dd></div>
+            <div><dt>Published</dt><dd>{team.published}</dd></div>
+            <div><dt>Retrieved</dt><dd>{team.retrieved}</dd></div>
+          </dl>
+          <nav aria-label={`${team.title} sources`}><a href={team.report_url}>Read report</a><a href={team.paste_url}>Open team paste</a></nav>
+        </article>
+      ))}
+    </section>
+    <section class="validation panel" aria-labelledby="validation-title">
+      <h2 id="validation-title">Completed validation</h2>
+      <div class="table-wrap" role="region" aria-labelledby="validation-title" tabindex="0">
+        <table>
+          <caption>Reference-pool coverage</caption>
+          <thead><tr><th scope="col">Evidence</th><th scope="col">Status</th><th scope="col">Scope</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Team legality</th><td>Passed</td><td>3 six-member teams under {manifest.legality_format}</td></tr>
+            <tr><th scope="row">Open-sheet preview</th><td>Passed</td><td>18 mirrored setups across three seeds</td></tr>
+            <tr><th scope="row">Policy cross-play</th><td>Not measured</td><td>No source, adapted, or native outcome comparison</td></tr>
+            <tr><th scope="row">Replay downloads</th><td>Not available</td><td>Validation stopped before move selection</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Missing outcomes are shown as missing. The repository has no preserved checkpoints or OTS outcome artifacts that would support a real transfer estimate, and this page does not manufacture one.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .desk { display: grid; gap: 28px; max-width: 1180px; margin: 0 auto; }
+  .screen-tab { gap: 0.6em; } .screen-tab span[aria-hidden] { opacity: 0.5; }
+  header { display: grid; gap: 12px; max-width: 880px; }
+  h1 { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; }
+  header p { color: var(--c-select); font-size: var(--t-lg); font-weight: 600; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .team { display: grid; align-content: start; gap: 14px; padding: 22px; }
+  .team h2, .validation h2 { font-size: var(--t-lg); }
+  dl { display: grid; gap: 8px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--c-line); }
+  dt { color: var(--c-muted); } dd { text-align: right; }
+  .team nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .team a { min-height: 48px; padding: 12px; background: var(--c-panel-hi); }
+  .validation { display: grid; gap: 14px; padding: 22px; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table { width: 100%; min-width: 700px; border-collapse: collapse; }
+  caption { padding-bottom: 10px; text-align: left; color: var(--c-muted); }
+  th, td { padding: 12px; border-top: 1px solid var(--c-line); text-align: left; }
+  thead th { color: var(--c-muted); }
+  .validation > p { color: var(--c-muted); max-width: 80ch; }
+  @media (max-width: 900px) { .team-grid { grid-template-columns: 1fr; } }
+</style>

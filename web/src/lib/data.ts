@@ -202,6 +202,29 @@ export const manifest = () => readJson<Manifest>('../experiments/teams/protect-p
 export const testTeams = (): TeamSheet[] =>
   manifest().splits.test.map((id) => ({ id, ...manifest().teams[id] }));
 
+export interface OtsReference {
+  family: string;
+  author: string;
+  title: string;
+  published: string;
+  retrieved: string;
+  report_url: string;
+  paste_url: string;
+  paste_context_url: string;
+  paste_file: string;
+  paste_sha256: string;
+  terms: string;
+}
+
+interface OtsManifest {
+  regulation_id: string;
+  legality_format: string;
+  regulation_source: string;
+  teams: Record<string, OtsReference>;
+}
+
+export const otsReferences = () => readJson<OtsManifest>('../experiments/teams/full-transfer-ots.json');
+
 /** "test-annihilape-bulky" reads as "Annihilape bulky". */
 export const teamName = (id: string) => {
   const words = id.replace(/^(test|train|val)-/, '').split('-').join(' ');

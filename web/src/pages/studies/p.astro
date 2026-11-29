@@ -147,6 +147,11 @@ const hints = [
       </ul>
       <p class="study__teams">Test teams: {testTeams().map((tm, i) => <>{i > 0 && ' and '}<a href={`/teams/${tm.id}/`}>{teamName(tm.id)}</a></>)}. Data: <a href="https://github.com/Builder106/vgc-rulebreak/blob/main/web/data/recovery.json">recovery.json</a>.</p>
     </section>
+
+    <nav class="study__evidence" aria-label="Study P decision evidence" data-enter>
+      <a href="/studies/p/blunder/">Open the Blunder Replay</a>
+      <a href="/studies/p/recovery/">Open Habit Recovery evidence</a>
+    </nav>
   </article>
   <script type="application/json" id="chart-data" set:html={JSON.stringify({ data: chartData, names: Object.fromEntries(AGENTS.map((a) => [a, AGENT_INFO[a].name])), x: gens.map(x), scale: { top: M.top, bottom: H - M.bottom, max: yMax }, W })} />
 </Base>
@@ -525,6 +530,19 @@ const hints = [
   .study__teams {
     color: var(--c-muted);
     font-size: var(--t-sm);
+  }
+
+  .study__evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .study__evidence a {
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--c-panel);
+    font-weight: 600;
   }
 
   .study__teams a {

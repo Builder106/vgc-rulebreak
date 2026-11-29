@@ -1,0 +1,62 @@
+---
+import Base from '@/layouts/Base.astro';
+import type { StudyResult } from '@/lib/studies';
+
+interface Props { result: StudyResult }
+const { result } = Astro.props;
+const evidenceUrl = `https://github.com/Builder106/vgc-rulebreak/blob/main/${result.evidence}`;
+const hints = [
+  { key: 'Esc', label: 'Regulations', href: '/studies/' },
+  { key: 'P', label: 'Evidence', href: evidenceUrl },
+];
+---
+<Base title={`Study ${result.code}: ${result.name}`} description={result.answer} hints={hints}>
+  <article class="result">
+    <p class="screen-tab slant"><a href="/">Title</a><span aria-hidden="true">/</span><a href="/studies/">Regulations</a><span aria-hidden="true">/</span><span aria-current="page">Study {result.code}</span></p>
+    <header class="result__head">
+      <h1>{result.question}</h1>
+      <p>{result.answer}</p>
+    </header>
+    <section class="result__metrics" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">Recorded result</h2>
+      <div class="metric-grid">
+        {result.metrics.map((metric) => (
+          <article class="metric panel">
+            <h3>{metric.label}</h3>
+            <p class="metric__value mono">{metric.value}</p>
+            <p>{metric.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="result__scope panel" aria-labelledby="scope-title">
+      <h2 id="scope-title">What this result covers</h2>
+      <p>{result.scope}</p>
+      <p>These numbers describe the recorded agents, teams, rules, and seeds. They do not establish human skill, ladder performance, or the best possible strategy.</p>
+    </section>
+    <nav class="result__links" aria-label="Study evidence">
+      <a href={evidenceUrl}>Read the protocol and full evidence</a>
+      {result.next && <a href={result.next.href}>{result.next.label}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .result { display: grid; gap: 28px; max-width: 1120px; margin: 0 auto; }
+  .screen-tab { gap: 0.6em; }
+  .screen-tab span[aria-hidden] { opacity: 0.5; }
+  .result__head { display: grid; gap: 14px; max-width: 820px; }
+  h1 { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+  .result__head p { color: var(--c-select); font-size: var(--t-xl); font-weight: 600; }
+  .result__metrics { display: grid; gap: 14px; }
+  .result__metrics > h2, .result__scope h2 { font-size: var(--t-lg); }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .metric { display: grid; align-content: start; gap: 12px; min-height: 210px; padding: 22px; }
+  .metric h3 { font-size: var(--t-md); }
+  .metric__value { color: var(--c-native); font-size: var(--t-xl); font-weight: 600; }
+  .metric p:last-child, .result__scope p { color: var(--c-muted); }
+  .result__scope { display: grid; gap: 12px; padding: 22px; }
+  .result__links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .result__links a { min-height: 48px; padding: 12px 18px; background: var(--c-panel); font-weight: 600; text-underline-offset: 0.2em; }
+  @media (max-width: 767px) { .metric-grid { grid-template-columns: 1fr; } .metric { min-height: 0; } }
+</style>
